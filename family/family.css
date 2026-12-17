@@ -1,0 +1,25 @@
+/* Munyao family bar. Shared by every site; copied in by scripts/sync.mjs. Do not edit in a site repo. */
+.mf-family {
+  background: #0b1020;
+  color: #c7cede;
+  font: 14px/1.5 "Montserrat", system-ui, sans-serif;
+  padding: 20px clamp(16px, 4vw, 48px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.mf-family__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+.mf-family a { color: #f2e2c8; text-decoration: none; }
+.mf-family a:hover, .mf-family a:focus-visible { color: #ffffff; text-decoration: underline; }
+.mf-family__home { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.02em; }
+.mf-family__home img { width: 34px; height: auto; display: block; }
+.mf-family__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.mf-family__list small { display: block; font-size: 11px; color: #8e97b0; letter-spacing: 0.06em; text-transform: uppercase; }
+.mf-family__list a[aria-current="page"] { color: #ffffff; font-weight: 600; }
+.mf-family__mail { margin: 0 0 0 auto; }
+@media (max-width: 720px) { .mf-family__mail { margin-left: 0; } }
