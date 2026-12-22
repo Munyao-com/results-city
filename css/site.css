@@ -39,7 +39,7 @@
 .hero__actions{display:flex;gap:14px;flex-wrap:wrap}
 
 /* Hero player */
-.player{position:relative;aspect-ratio:16/9;background:var(--surface-media);border-radius:var(--radius-panel);overflow:hidden;box-shadow:var(--shadow-player);animation:rc-fade-in var(--duration-slow) var(--ease-out) both}
+.player{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--rc-blue-mid),var(--rc-black));border-radius:var(--radius-panel);overflow:hidden;box-shadow:var(--shadow-player);animation:rc-fade-in var(--duration-slow) var(--ease-out) both}
 @keyframes rc-fade-in{from{opacity:0}to{opacity:1}}
 .player__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .player__btn{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--rc-player-scrim);cursor:pointer;color:var(--rc-white);text-align:left;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-family:var(--font-sans)}
@@ -59,7 +59,7 @@
 /* Boost library */
 .boost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card-min),1fr));gap:var(--grid-gap-y) var(--grid-gap-x)}
 .card{display:block;text-decoration:none;color:inherit;cursor:pointer}
-.card__thumb{position:relative;aspect-ratio:16/9;border-radius:var(--radius-thumb);overflow:hidden;background:var(--rc-thumb);margin-bottom:12px}
+.card__thumb{position:relative;aspect-ratio:16/9;border-radius:var(--radius-thumb);overflow:hidden;background:linear-gradient(135deg,var(--rc-blue-deep),var(--rc-blue-mid));margin-bottom:12px}
 .card__thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
 .card__wash{position:absolute;inset:0;background:rgba(12,29,75,0);transition:var(--transition-overlay)}
 .card:hover .card__wash{background:var(--rc-blue-18)}
@@ -129,3 +129,12 @@ textarea.field{min-height:120px;resize:vertical;line-height:var(--leading-body)}
   .player__play{top:38%}
   .player__title{font-size:16px}
 }
+
+/* Pictures from YouTube stay empty until the visitor says yes. Hide the empty image box. */
+.player__poster:not([src]),.card__thumb img:not([src]){visibility:hidden}
+.footer__legal a,.footer__legal button{color:inherit}
+.form-note a{color:var(--text-link)}
+.policy{max-width:760px;margin:0 auto;padding:48px var(--gutter) 72px;font-size:var(--text-body-md);line-height:var(--leading-body)}
+.policy h1{font-size:var(--text-h2-fluid);line-height:var(--leading-h2);margin:0 0 16px}
+.policy h2{font-size:22px;margin:32px 0 8px}
+.policy .needed{background:#fff3c4;padding:1px 6px;border-radius:4px}

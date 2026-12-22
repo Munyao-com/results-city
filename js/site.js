@@ -1,21 +1,11 @@
 (function () {
   'use strict';
 
-  // youtube-nocookie + rel=0: privacy-preserving domain, no related videos from other channels.
-  function embed(id, title) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    f.title = title;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.allowFullscreen = true;
-    return f;
-  }
-
-  // Hero player: the iframe replaces the poster in place.
+  // Hero player: replaces the poster in place. privacy/consent.js asks first if there is no yes yet.
   var player = document.querySelector('[data-player]');
   if (player) {
     player.querySelector('button').addEventListener('click', function () {
-      player.replaceChildren(embed(player.dataset.id, player.dataset.title));
+      MunyaoPrivacy.play(player, player.dataset.id, player.dataset.title);
     });
   }
 
@@ -31,17 +21,18 @@
 
   function openModal(id, title) {
     returnFocus = document.activeElement;
-    frame.replaceChildren(embed(id, title));
     caption.textContent = title;
     modal.setAttribute('aria-label', title);
     modal.hidden = false;
     document.addEventListener('keydown', onKey);
     closeBtn.focus();
+    MunyaoPrivacy.play(frame, id, title);
   }
 
   function closeModal() {
     modal.hidden = true;
     frame.replaceChildren();
+    frame.classList.remove('mp-asking');
     document.removeEventListener('keydown', onKey);
     if (returnFocus) returnFocus.focus();
   }
