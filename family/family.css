@@ -23,3 +23,4 @@
 .mf-family__list a[aria-current="page"] { color: #ffffff; font-weight: 600; }
 .mf-family__mail { margin: 0 0 0 auto; }
 @media (max-width: 720px) { .mf-family__mail { margin-left: 0; } }
+[data-tip-artist][hidden]{display:none !important}
